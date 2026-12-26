@@ -1,0 +1,7 @@
+# Only used when deploying from a laptop with `vercel deploy`.
+# Deploys that come from GitHub never see these files anyway.
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
