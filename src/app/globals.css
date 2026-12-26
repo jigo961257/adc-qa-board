@@ -161,6 +161,9 @@
   .btn-secondary {
     @apply border border-line bg-surface text-ink hover:bg-panel;
   }
+  .btn-danger {
+    @apply border border-red-ink/40 bg-red-tint text-red-ink hover:border-red-ink/70;
+  }
   .mono-label {
     @apply font-mono text-label font-semibold uppercase tracking-[0.08em] text-teal;
   }

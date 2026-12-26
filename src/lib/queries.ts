@@ -49,6 +49,42 @@ export async function getStats(): Promise<Stats> {
   return computeStats(rows);
 }
 
+export type AdminQuestion = {
+  id: string;
+  text: string;
+  nickname: string;
+  hidden: boolean;
+  answered: boolean;
+  createdAt: Date;
+  votes: number;
+};
+
+/** Host view: every question, hidden ones last. */
+export async function listAllQuestions(): Promise<AdminQuestion[]> {
+  const rows = await db.question.findMany({
+    orderBy: [{ hidden: "asc" }, { votes: { _count: "desc" } }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      text: true,
+      nickname: true,
+      hidden: true,
+      answered: true,
+      createdAt: true,
+      _count: { select: { votes: true } },
+    },
+    take: 500,
+  });
+  return rows.map(({ _count, ...question }) => ({ ...question, votes: _count.votes }));
+}
+
+export async function getSurveyCounts() {
+  const [total, optedIn] = await Promise.all([
+    db.surveyResponse.count(),
+    db.surveyResponse.count({ where: { emailOptIn: true } }),
+  ]);
+  return { total, optedIn };
+}
+
 /** This device's own earlier answers, so the form can be pre-filled. */
 export async function getMySurvey(deviceId: string | null) {
   if (!deviceId) return null;

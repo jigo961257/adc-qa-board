@@ -32,6 +32,15 @@ model Vote {
   @@unique([questionId, deviceId])
 }
 
+// One row per action that is rate limited. Old rows are deleted now and then.
+model RateEvent {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
 enum Role {
   STUDENT
   FREELANCER

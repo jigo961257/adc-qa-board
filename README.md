@@ -1,25 +1,73 @@
 # ADC Q&A Board
 
-A live Q&A board and a 1-minute audience survey for a meetup talk. It is built step by step with AI tools, with one git tag per stage (`git tag` lists them).
+A live Q&A board and a 1-minute audience survey for a meetup talk. It is built step by step with AI tools, and every stage has a git tag (`git tag` lists them).
+
+| Tag | What was added |
+|---|---|
+| `s0-idea` | Three lines of idea |
+| `s1-plan` | PRD, rules file, data model, architecture diagram |
+| `s2-base` | Post and list questions (Next.js, Prisma, Postgres) |
+| `s3-upvotes` | One upvote per device per question |
+| `s4-survey` | Audience survey and live results |
+| `s5-tests` | Unit tests and browser tests |
+| `s6-ship` | Host panel, rate limits, security headers, health check, CI, deploy script |
+
+## Pages
+
+| Path | For | What |
+|---|---|---|
+| `/` | Everyone | Post a question, upvote |
+| `/survey` | Everyone | 1-minute survey: role and tools used, optional name and email |
+| `/results` | Everyone | Live totals: who is in the room, which tools they have used. Never names. |
+| `/screen` | Projector | The top open questions in large type |
+| `/admin` | Host | Hide, answer or delete questions. A plan for what to explain and what to skim. Export and delete data. |
+| `/api/health` | Monitors | `{"ok":true,"db":true}`, or 503 |
 
 ## Run it locally
 
 1. `nvm use` (Node 22).
-2. `cp .env.example .env` and set `DATABASE_URL` to a local Postgres database.
+2. `cp .env.example .env` and fill it in (see the table below).
 3. `npm install` (this also generates the Prisma client).
-4. `npm run db:migrate`, then `npm run db:seed`.
+4. `npm run db:migrate`, then `npm run db:seed`. For a rehearsal with a fake audience: `npm run db:seed-survey`.
 5. `npm run dev` and open http://localhost:3000.
 
-## Stage: s5-tests
+## Environment variables
 
-- `/` the board: post a question with a nickname, upvote the ones you want answered first.
-- `/survey` a 1-minute survey: role and tools used, with optional name and email (email is kept only with the opt-in tick).
-- `/results` live totals of who is in the room and which tools people have used. Aggregates only, never names.
+| Name | Needed | What |
+|---|---|---|
+| `DATABASE_URL` | Yes | Postgres connection string. The app uses this one. |
+| `DIRECT_URL` or `DATABASE_URL_UNPOOLED` | If your host has a pooler | Direct (non-pooled) connection. Migrations use it. |
+| `ADMIN_PASSWORD` | For `/admin` | The host password. |
+| `SESSION_SECRET` | For `/admin` | At least 32 random characters: `openssl rand -base64 48`. |
+| `TEST_DATABASE_URL` | For browser tests | A database whose name ends in `_test`. It is emptied before each run. |
 
-Rehearse with fake answers: `npm run db:seed-survey` (it refuses to run on a database that is not on your machine).
+If `ADMIN_PASSWORD` or `SESSION_SECRET` is missing, the host panel stays switched off.
 
 ## Tests
 
-- `npm test` runs the unit tests (Vitest): the maths behind the results page, the input rules, the survey catalogue.
-- `npm run e2e:install` once, then `npm run test:e2e` runs the browser tests (Playwright). They build the app, start it on port 3100 and use a separate database. Set `TEST_DATABASE_URL` in `.env`; its name must end in `_test` because the tests empty it before each run.
-- `docs/break-it.md` has two deliberate breaks to show that the tests can fail.
+- `npm test`: unit tests (Vitest). The maths behind the results page, the input rules, the survey catalogue, the rate-limit rule, the host session.
+- `npm run e2e:install` once, then `npm run test:e2e`: browser tests (Playwright). They build the app, start it on port 3100 and use the test database.
+- `docs/break-it.md`: two deliberate breaks, to show that the tests can fail.
+- CI (`.github/workflows/ci.yml`) runs lint, types, unit tests and browser tests on every push.
+
+## Deploy (Vercel and a hosted Postgres)
+
+1. Push the repo to GitHub.
+2. In Vercel, import the repo. Framework: Next.js. Node.js version: 22.x.
+3. Add a Postgres database. With the Neon integration from the Vercel Marketplace, `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` are added for you.
+4. Add `ADMIN_PASSWORD` and `SESSION_SECRET` as environment variables.
+5. Deploy. The `vercel-build` script (`scripts/vercel-build.mjs`) runs the migrations only for a production deploy, then builds.
+6. Add your domain in Vercel, then add the DNS record Vercel shows you.
+7. Open `/api/health`. It should say `{"ok":true,"db":true}`.
+
+## After the event
+
+Open `/admin`, then "Delete everything". Then delete the Vercel project and the database.
+
+## Notes on privacy and security
+
+- Public pages show nicknames only. Name and email are optional in the survey, and an email is kept only if the person ticks the opt-in. The results page shows totals, never names.
+- A "device" is a random cookie, not a login. It limits votes and posts, and it can be cleared, so the limits are a brake and not a lock.
+- Rate limits are per device, plus a shared limit. They are not per IP address, because a whole room can share one address at a venue.
+- Every host action checks the host session again on the server. Hiding a button is not security.
+- Not done, on purpose: a strict Content-Security-Policy (it needs nonces), error tracking, backups beyond what the database host gives you.

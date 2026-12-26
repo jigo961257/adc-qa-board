@@ -226,9 +226,17 @@ export function SurveyForm({ initial }: { initial: SurveyInitial }) {
         </p>
       </section>
 
-      <button type="submit" className="btn btn-primary" disabled={pending}>
-        {pending ? "Sending…" : initial.exists ? "Update my answers" : "Send my answers"}
-      </button>
+      <div className="flex flex-col gap-3">
+        <button type="submit" className="btn btn-primary" disabled={pending}>
+          {pending ? "Sending…" : initial.exists ? "Update my answers" : "Send my answers"}
+        </button>
+        {state.message ? (
+          <p role="alert" className="flex items-center gap-1 text-meta font-semibold text-red-ink">
+            <AlertIcon className="size-4 shrink-0" />
+            {state.message}
+          </p>
+        ) : null}
+      </div>
     </form>
   );
 }

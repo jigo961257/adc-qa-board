@@ -20,8 +20,12 @@ export function QuestionForm({ initialNickname }: { initialNickname: string }) {
 
   const [state, formAction, pending] = useActionState(
     async (previous: PostState, formData: FormData) => {
+      // Clear the box as soon as the question is sent, so the next one can be typed straight
+      // away. If the post fails, put the text back (unless something new was typed meanwhile).
+      const submitted = String(formData.get("text") ?? "");
+      setText("");
       const result = await postQuestion(previous, formData);
-      if (result.ok) setText(""); // keep the nickname, clear the question
+      if (!result.ok) setText((current) => current || submitted);
       return result;
     },
     { ok: false } as PostState,
@@ -90,6 +94,11 @@ export function QuestionForm({ initialNickname }: { initialNickname: string }) {
             <span className="flex items-center gap-1 font-semibold text-ink">
               <CheckIcon className="size-4 text-teal" />
               Posted. It is on the board.
+            </span>
+          ) : state.message ? (
+            <span className="flex items-center gap-1 font-semibold text-red-ink">
+              <AlertIcon className="size-4 shrink-0" />
+              {state.message}
             </span>
           ) : null}
         </p>

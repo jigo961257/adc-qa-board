@@ -19,7 +19,7 @@ export default defineConfig({
     // A production build, like the real site. It never touches the dev database or the dev server.
     // Migrate first, so the app never meets an empty database while Playwright waits for it.
     command: `npx prisma migrate deploy && npm run build && npm run start -- -p ${PORT}`,
-    url: `http://localhost:${PORT}/`,
+    url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
     env: {
