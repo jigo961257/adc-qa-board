@@ -16,6 +16,18 @@ model Question {
   hidden    Boolean  @default(false)
   answered  Boolean  @default(false)
   createdAt DateTime @default(now())
+  votes     Vote[]
 
   @@index([hidden, createdAt])
+}
+
+// One row per (question, device). The unique pair is what stops double votes.
+model Vote {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  deviceId   String
+  createdAt  DateTime @default(now())
+
+  @@unique([questionId, deviceId])
 }

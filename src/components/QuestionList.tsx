@@ -1,4 +1,5 @@
 import { CheckIcon, MessageIcon } from "@/components/icons";
+import { VoteButton } from "@/components/VoteButton";
 import { formatTime } from "@/lib/format";
 import type { QuestionView } from "@/lib/queries";
 
@@ -25,21 +26,24 @@ export function QuestionList({ questions }: { questions: QuestionView[] }) {
 function QuestionCard({ question: q, index }: { question: QuestionView; index: number }) {
   return (
     <li
-      className="card flex animate-rise flex-col gap-2"
+      className="card flex animate-rise items-start gap-4"
       style={{ animationDelay: `${Math.min(index, 8) * 50}ms` }}
     >
-      <p className="text-lead font-medium text-ink [overflow-wrap:anywhere]">{q.text}</p>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-2">
-        <span className="font-semibold text-ink">{q.nickname}</span>
-        <span aria-hidden="true">·</span>
-        <time dateTime={q.createdAt.toISOString()}>{formatTime(q.createdAt)}</time>
-        {q.answered ? (
-          <span className="chip bg-teal-tint text-ink">
-            <CheckIcon className="size-4 text-teal" />
-            Answered
-          </span>
-        ) : null}
-      </p>
+      <VoteButton questionId={q.id} votes={q.votes} voted={q.voted} />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <p className="text-lead font-medium text-ink [overflow-wrap:anywhere]">{q.text}</p>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-2">
+          <span className="font-semibold text-ink">{q.nickname}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={q.createdAt.toISOString()}>{formatTime(q.createdAt)}</time>
+          {q.answered ? (
+            <span className="chip bg-teal-tint text-ink">
+              <CheckIcon className="size-4 text-teal" />
+              Answered
+            </span>
+          ) : null}
+        </p>
+      </div>
     </li>
   );
 }

@@ -10,6 +10,6 @@ A live Q&A board and a 1-minute audience survey for a meetup talk. It is built s
 4. `npm run db:migrate`, then `npm run db:seed`.
 5. `npm run dev` and open http://localhost:3000.
 
-## Stage: s2-base
+## Stage: s3-upvotes
 
-Post a question with a nickname, and see everyone's questions. Next stage: upvotes (`s3-upvotes`).
+Post a question with a nickname, and upvote the ones you want answered first (one vote per device per question). Next stage: the audience survey (`s4-survey`).

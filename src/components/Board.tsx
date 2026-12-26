@@ -1,12 +1,13 @@
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { QuestionForm } from "@/components/QuestionForm";
 import { QuestionList } from "@/components/QuestionList";
-import { getNickname } from "@/lib/device";
+import { getDeviceId, getNickname } from "@/lib/device";
 import { listQuestions } from "@/lib/queries";
 
-/** Async server component: reads the nickname cookie and the database on every request. */
+/** Async server component: reads cookies and the database on every request. */
 export async function Board() {
-  const [nickname, questions] = await Promise.all([getNickname(), listQuestions()]);
+  const [deviceId, nickname] = await Promise.all([getDeviceId(), getNickname()]);
+  const questions = await listQuestions(deviceId);
 
   return (
     <div className="flex flex-col gap-8">

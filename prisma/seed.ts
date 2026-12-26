@@ -8,25 +8,31 @@ const db = new PrismaClient({
 
 // Sample questions for local development and for the stage demo.
 const samples = [
-  { nickname: "Night Owl", text: "Which free model is good enough for real coding work?" },
-  { nickname: "Student-7", text: "I am in 5th semester. Should I learn backend or frontend first?" },
-  { nickname: "Meera", text: "How do you stop the AI from rewriting a whole file for a small change?" },
-  { nickname: "DevOpsDan", text: "Is it safe to paste client code into a free AI tool?" },
-  { nickname: "Curious Cat", text: "How do you test code that the AI wrote?" },
-  { nickname: "Freelance-K", text: "What is the cheapest way to host a small app with a database?" },
+  { nickname: "Night Owl", votes: 9, text: "Which free model is good enough for real coding work?" },
+  { nickname: "Student-7", votes: 6, text: "I am in 5th semester. Should I learn backend or frontend first?" },
+  { nickname: "Meera", votes: 4, text: "How do you stop the AI from rewriting a whole file for a small change?" },
+  { nickname: "DevOpsDan", votes: 3, text: "Is it safe to paste client code into a free AI tool?" },
+  { nickname: "Curious Cat", votes: 2, text: "How do you test code that the AI wrote?" },
+  { nickname: "Freelance-K", votes: 0, text: "What is the cheapest way to host a small app with a database?" },
 ];
 
 async function main() {
-  await db.question.deleteMany();
+  await db.question.deleteMany(); // votes are deleted with their question
   const now = Date.now();
-  await db.question.createMany({
-    data: samples.map((s, i) => ({
-      ...s,
-      deviceId: "seed",
-      createdAt: new Date(now - (samples.length - i) * 3 * 60_000),
-    })),
-  });
-  console.log(`Seeded ${samples.length} questions.`);
+  for (const [i, sample] of samples.entries()) {
+    await db.question.create({
+      data: {
+        nickname: sample.nickname,
+        text: sample.text,
+        deviceId: "seed",
+        createdAt: new Date(now - (samples.length - i) * 3 * 60_000),
+        votes: {
+          create: Array.from({ length: sample.votes }, (_, k) => ({ deviceId: `seed-${i}-${k}` })),
+        },
+      },
+    });
+  }
+  console.log(`Seeded ${samples.length} questions with votes.`);
 }
 
 main().finally(() => db.$disconnect());

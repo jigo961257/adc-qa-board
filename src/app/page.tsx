@@ -8,7 +8,7 @@ export default function HomePage() {
     <SiteShell
       label="// LIVE BOARD"
       title="Ask the speaker"
-      intro="Post a question with a nickname. The speaker reads them live."
+      intro="Post a question with a nickname. Upvote the ones you want answered first."
     >
       {/* The board reads cookies and the database, so it streams in behind this boundary. */}
       <Suspense fallback={<BoardSkeleton />}>
