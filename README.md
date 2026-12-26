@@ -2,6 +2,8 @@
 
 A live Q&A board and a 1-minute audience survey for a meetup talk. It is built step by step with AI tools, and every stage has a git tag (`git tag` lists them).
 
+Made for the talk *Beyond AI Coding: From Project Planning to Production* at the ADC Meetup in Ahmedabad (27 December 2026), by [Jeegar Goyani](https://jeegargoyani.forthtech.in). Open source on purpose: read it, copy it, change it.
+
 | Tag | What was added |
 |---|---|
 | `s0-idea` | Three lines of idea |
@@ -75,3 +77,7 @@ Open `/admin`, then "Delete everything". Then delete the Vercel project and the 
 - Rate limits are per device, plus a shared limit. They are not per IP address, because a whole room can share one address at a venue.
 - Every host action checks the host session again on the server. Hiding a button is not security.
 - Not done, on purpose: a strict Content-Security-Policy (it needs nonces), error tracking, backups beyond what the database host gives you.
+
+## Licence
+
+MIT. Use it, change it, share it. See `LICENSE`.
