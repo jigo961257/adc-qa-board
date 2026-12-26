@@ -55,10 +55,12 @@ If `ADMIN_PASSWORD` or `SESSION_SECRET` is missing, the host panel stays switche
 ## Deploy (Vercel and a hosted Postgres)
 
 1. Push the repo to GitHub.
-2. In Vercel, import the repo. Framework: Next.js. Node.js version: 22.x.
-3. Add a Postgres database. With the Neon integration from the Vercel Marketplace, `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` are added for you.
+2. In Vercel, import the repo. `vercel.json` sets the framework and the function region (`sin1`, Singapore: the closest to Ahmedabad). `package.json` pins Node 22.
+3. Add a Postgres database in the same region as the functions. With the Neon integration from the Vercel Marketplace:
+   `npx vercel@latest integration add neon --name adc-qa-board-db --billing-plan free_v3 --meta region=sin1 --meta auth=false --no-env-pull`
+   `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` are added for you. `--no-env-pull` keeps the cloud database address out of a local `.env.local`, which would override your local database. `auth=false` because this app has no user accounts.
 4. Add `ADMIN_PASSWORD` and `SESSION_SECRET` as environment variables.
-5. Deploy. The `vercel-build` script (`scripts/vercel-build.mjs`) runs the migrations only for a production deploy, then builds.
+5. Deploy (the first deployment of a new Vercel project is treated as production). The `vercel-build` script (`scripts/vercel-build.mjs`) runs the migrations only for a production deploy, then builds.
 6. Add your domain in Vercel, then add the DNS record Vercel shows you.
 7. Open `/api/health`. It should say `{"ok":true,"db":true}`.
 
