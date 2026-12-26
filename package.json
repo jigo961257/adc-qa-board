@@ -12,7 +12,10 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
     "postinstall": "prisma generate",
-    "db:seed-survey": "tsx prisma/seed-survey.ts"
+    "db:seed-survey": "tsx prisma/seed-survey.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
@@ -28,8 +31,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -38,7 +42,8 @@
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "22.x"
