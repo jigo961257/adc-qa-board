@@ -1,0 +1,21 @@
+// Data model: see docs/data-model.md
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  text      String   @db.VarChar(200)
+  nickname  String   @db.VarChar(20)
+  deviceId  String
+  hidden    Boolean  @default(false)
+  answered  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([hidden, createdAt])
+}

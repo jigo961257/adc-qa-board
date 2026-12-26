@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ADC palette. The values come from the organiser's slide template, so the
+   app and the deck look like one product. Light first, with a considered
+   dark version (not an inversion). */
+:root {
+  color-scheme: light dark;
+  --bg: #f8fafc;
+  --surface: #fcfdfe;
+  --panel: #edf2f7;
+  --line: #dce3ec;
+  --ink: #1a1e23;
+  --ink-2: #4a5568;
+  --teal: #1f8278;
+  --teal-hover: #18695f;
+  --teal-bright: #59d9cc;
+  --teal-tint: #d2f4f1;
+  --amber: #ffa82e;
+  --amber-ink: #8f5400;
+  --amber-tint: #ffe9cb;
+  --red: #ff3321;
+  --red-ink: #a81a0e;
+  --red-tint: #ffd5d1;
+  --on-teal: #fcfdfe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1e23;
+    --surface: #232930;
+    --panel: #2b323b;
+    --line: rgb(255 255 255 / 0.12);
+    --ink: #eef2f6;
+    --ink-2: #a9b4c2;
+    --teal: #59d9cc;
+    --teal-hover: #7fe6db;
+    --teal-tint: rgb(89 217 204 / 0.14);
+    --amber-ink: #ffc470;
+    --amber-tint: rgb(255 168 46 / 0.14);
+    --red-ink: #ff8a7f;
+    --red-tint: rgb(255 51 33 / 0.16);
+    --on-teal: #0f2623;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-teal-bright: var(--teal-bright);
+  --color-teal-tint: var(--teal-tint);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-tint: var(--amber-tint);
+  --color-red: var(--red);
+  --color-red-ink: var(--red-ink);
+  --color-red-tint: var(--red-tint);
+  --color-on-teal: var(--on-teal);
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale: 12 / 14 / 16 / 20 / 28 / 44 px */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.75rem;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.25rem;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+
+  /* One radius family: cards 16, controls 12 (children are smaller than parents). */
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+
+  --animate-rise: rise 240ms ease-out both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  ::selection {
+    background: var(--teal-tint);
+  }
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface p-4;
+  }
+  .label {
+    @apply mb-1.5 block text-meta font-semibold text-ink;
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-control border border-line bg-surface px-4 py-3 text-body text-ink placeholder:text-ink-2;
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control px-6 text-body font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-teal text-on-teal hover:bg-teal-hover;
+  }
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:bg-panel;
+  }
+  .mono-label {
+    @apply font-mono text-label font-semibold uppercase tracking-[0.08em] text-teal;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-label font-semibold;
+  }
+}

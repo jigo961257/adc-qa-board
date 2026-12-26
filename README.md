@@ -1,5 +1,15 @@
 # ADC Q&A Board
 
-A live Q&A board and a 1-minute audience survey for a meetup talk. It is built step by step with AI tools, with one git tag per stage.
+A live Q&A board and a 1-minute audience survey for a meetup talk. It is built step by step with AI tools, with one git tag per stage (`git tag` lists them).
 
-Status: idea stage. See `idea.md`.
+## Run it locally
+
+1. `nvm use` (Node 22).
+2. `cp .env.example .env` and set `DATABASE_URL` to a local Postgres database.
+3. `npm install` (this also generates the Prisma client).
+4. `npm run db:migrate`, then `npm run db:seed`.
+5. `npm run dev` and open http://localhost:3000.
+
+## Stage: s2-base
+
+Post a question with a nickname, and see everyone's questions. Next stage: upvotes (`s3-upvotes`).
