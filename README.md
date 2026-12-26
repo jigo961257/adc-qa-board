@@ -60,6 +60,10 @@ If `ADMIN_PASSWORD` or `SESSION_SECRET` is missing, the host panel stays switche
 6. Add your domain in Vercel, then add the DNS record Vercel shows you.
 7. Open `/api/health`. It should say `{"ok":true,"db":true}`.
 
+## Stage demos
+
+To show a stage live, do not check out an old tag in your normal folder: your database already has the later migrations, and Prisma would offer to reset it. Use `scripts/demo-reset.sh s2-base`. It makes a clean copy of the app at that tag in `../adc-qa-board-demo`, with its own database (`adc_qa_board_demo`). Run it again to start the stage over.
+
 ## After the event
 
 Open `/admin`, then "Delete everything". Then delete the Vercel project and the database.
