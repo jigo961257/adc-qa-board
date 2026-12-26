@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d">
+  <title id="t">ADC Q&amp;A Board architecture</title>
+  <desc id="d">Attendee phones and the host laptop talk to a Next.js app on Vercel, which stores data in Postgres. GitHub runs checks and triggers deploys.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1B1E23"/>
+    </marker>
+    <style>
+      text { font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; fill: #1B1E23; }
+      .label { font-size: 13px; font-family: "JetBrains Mono", Menlo, monospace; fill: #1E7F74; letter-spacing: 0.06em; }
+      .title { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #4A5560; }
+      .edge { font-size: 14px; font-family: "JetBrains Mono", Menlo, monospace; fill: #4A5560; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#FAFBFC"/>
+
+  <!-- GitHub -->
+  <rect x="440" y="14" width="330" height="86" rx="16" fill="#FFD5D1"/>
+  <text x="464" y="42" class="label" style="fill:#A3241C">// GITHUB</text>
+  <text x="464" y="70" class="title">Push, then CI checks</text>
+  <text x="464" y="92" class="sub">lint, types, tests, build</text>
+  <line x1="605" y1="100" x2="605" y2="138" stroke="#1B1E23" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="620" y="124" class="edge">deploy</text>
+
+  <!-- Attendees -->
+  <rect x="40" y="150" width="280" height="100" rx="16" fill="#CFF3EE"/>
+  <text x="64" y="180" class="label">// ATTENDEES</text>
+  <text x="64" y="212" class="title">Phone browser</text>
+  <text x="64" y="236" class="sub">board, survey, results</text>
+  <line x1="320" y1="200" x2="436" y2="200" stroke="#1B1E23" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="352" y="190" class="edge">HTTPS</text>
+
+  <!-- Host -->
+  <rect x="40" y="310" width="280" height="100" rx="16" fill="#FFE8C6"/>
+  <text x="64" y="340" class="label" style="fill:#A86100">// HOST</text>
+  <text x="64" y="372" class="title">Laptop + projector</text>
+  <text x="64" y="396" class="sub">/admin, /results, /screen</text>
+  <line x1="320" y1="360" x2="436" y2="360" stroke="#1B1E23" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="350" class="edge">HTTPS + login</text>
+
+  <!-- App -->
+  <rect x="440" y="140" width="330" height="280" rx="16" fill="#FFFFFF" stroke="#1B1E23" stroke-width="2"/>
+  <text x="464" y="172" class="label">// VERCEL · qa.forthtech.in</text>
+  <text x="464" y="210" class="title">Next.js app</text>
+  <text x="464" y="246" class="sub">Pages and server actions</text>
+  <text x="464" y="274" class="sub">zod validation</text>
+  <text x="464" y="302" class="sub">Rate limit per device</text>
+  <text x="464" y="330" class="sub">Prisma client</text>
+  <text x="464" y="372" class="edge">env: DATABASE_URL</text>
+  <text x="464" y="394" class="edge">ADMIN_PASSWORD, SESSION_SECRET</text>
+
+  <!-- Database -->
+  <rect x="890" y="140" width="270" height="280" rx="16" fill="#EEF2F5" stroke="#1B1E23" stroke-width="2"/>
+  <text x="914" y="172" class="label">// DATABASE</text>
+  <text x="914" y="210" class="title">Postgres</text>
+  <text x="914" y="246" class="sub">Question</text>
+  <text x="914" y="274" class="sub">Vote</text>
+  <text x="914" y="302" class="sub">SurveyResponse</text>
+  <text x="914" y="330" class="sub">RateEvent</text>
+  <line x1="770" y1="280" x2="886" y2="280" stroke="#1B1E23" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="806" y="270" class="edge">SQL</text>
+
+  <text x="40" y="500" class="sub">Secrets live in Vercel environment variables, never in git. Personal data: nicknames on public pages, nothing else.</text>
+</svg>
