@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { computeStats, type Stats } from "@/lib/stats";
 
 export type QuestionView = {
   id: string;
@@ -40,4 +41,27 @@ export async function listQuestions(deviceId: string | null): Promise<QuestionVi
     votes: _count.votes,
     voted: votedIds.has(question.id),
   }));
+}
+
+/** Aggregates only. This is the only survey data the public results page can see. */
+export async function getStats(): Promise<Stats> {
+  const rows = await db.surveyResponse.findMany({ select: { role: true, tools: true } });
+  return computeStats(rows);
+}
+
+/** This device's own earlier answers, so the form can be pre-filled. */
+export async function getMySurvey(deviceId: string | null) {
+  if (!deviceId) return null;
+  return db.surveyResponse.findUnique({
+    where: { deviceId },
+    select: {
+      role: true,
+      organisation: true,
+      work: true,
+      name: true,
+      email: true,
+      emailOptIn: true,
+      tools: true,
+    },
+  });
 }

@@ -1,18 +1,20 @@
 import type { ReactNode } from "react";
+import { NavLinks } from "@/components/NavLinks";
 
 type Props = {
   label: string;
   title: string;
   intro?: string;
   wide?: boolean;
+  nav?: boolean;
   children: ReactNode;
 };
 
 /** Page frame: header, content, footer. Static, so it is part of the prerendered shell. */
-export function SiteShell({ label, title, intro, wide = false, children }: Props) {
+export function SiteShell({ label, title, intro, wide = false, nav = true, children }: Props) {
   return (
     <div
-      className={`mx-auto flex min-h-dvh w-full flex-col px-4 py-8 sm:px-6 ${wide ? "max-w-6xl" : "max-w-2xl"}`}
+      className={`mx-auto flex min-h-dvh w-full flex-col px-4 py-8 sm:px-6 ${wide ? "max-w-5xl" : "max-w-2xl"}`}
     >
       <header className="mb-8">
         <div className="mb-4 flex items-center justify-between">
@@ -21,6 +23,7 @@ export function SiteShell({ label, title, intro, wide = false, children }: Props
         </div>
         <h1 className="font-display text-title font-bold tracking-tight">{title}</h1>
         {intro ? <p className="mt-2 max-w-prose text-body text-ink-2">{intro}</p> : null}
+        {nav ? <NavLinks /> : null}
       </header>
       <main className="flex-1">{children}</main>
       <footer className="mt-12 border-t border-line pt-4 text-meta text-ink-2">

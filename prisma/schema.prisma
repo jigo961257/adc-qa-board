@@ -31,3 +31,26 @@ model Vote {
 
   @@unique([questionId, deviceId])
 }
+
+enum Role {
+  STUDENT
+  FREELANCER
+  EMPLOYEE
+  OTHER
+}
+
+// One row per device: a second submit replaces the first.
+// name, email and organisation are optional. email is stored only when emailOptIn is true.
+model SurveyResponse {
+  id           String   @id @default(cuid())
+  deviceId     String   @unique
+  role         Role
+  organisation String?  @db.VarChar(80)
+  work         String?  @db.VarChar(80)
+  name         String?  @db.VarChar(60)
+  email        String?  @db.VarChar(120)
+  emailOptIn   Boolean  @default(false)
+  tools        String[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
